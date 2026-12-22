@@ -12,22 +12,75 @@ type Motorcycle = {
   tag: string;
 };
 
-const motorcycles: Motorcycle[] = [
+const motorcycles: Motorcycle[] = 
+[    
   {
-    name: 'Apex RR 1000', category: 'SPORT', price: '₹18.50 lakh*',
-    engine: '999 cc', power: '205 HP', topSpeed: '299 km/h', mileage: '15 km/l', tag: 'TRACK INSPIRED',
+    name: 'Apex RR 1000',
+    category: 'SPORT',
+    price: '₹18.50 lakh*',
+    engine: '999 cc',
+    power: '205 HP',
+    topSpeed: '299 km/h',
+    mileage: '15 km/l',
+    tag: 'TRACK INSPIRED',
     image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1100&q=85'
   },
   {
-    name: 'Streetline 650', category: 'NAKED', price: '₹7.25 lakh*',
-    engine: '648 cc', power: '68 HP', topSpeed: '190 km/h', mileage: '23 km/l', tag: 'CITY REBEL',
+    name: 'Streetline 650',
+    category: 'NAKED',
+    price: '₹7.25 lakh*',
+    engine: '648 cc',
+    power: '68 HP',
+    topSpeed: '190 km/h',
+    mileage: '23 km/l',
+    tag: 'CITY REBEL',
     image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1100&q=85'
   },
   {
-    name: 'Nomad X 800', category: 'ADVENTURE', price: '₹11.90 lakh*',
-    engine: '799 cc', power: '95 HP', topSpeed: '210 km/h', mileage: '20 km/l', tag: 'BUILT TO EXPLORE',
-    image: 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1100&q=85'
+    name: 'Nomad X 800',
+    category: 'ADVENTURE',
+    price: '₹11.90 lakh*',
+    engine: '799 cc',
+    power: '95 HP',
+    topSpeed: '210 km/h',
+    mileage: '20 km/l',
+    tag: 'BUILT TO EXPLORE',
+    image: 'https://cld.accentuate.io/4772121837654/1754561364890/R4000-situation.jpg?options=c_fit&v=1754561364890'
+  },
+  {
+    name: 'Phantom R1',
+    category: 'SPORT',
+    price: '₹21.50 lakh*',
+    engine: '998 cc',
+    power: '200 HP',
+    topSpeed: '299 km/h',
+    mileage: '14 km/l',
+    tag: 'PURE PERFORMANCE',
+    image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1100&q=85'
+  },
+  {
+    name: 'Urban Beast 500',
+    category: 'NAKED',
+    price: '₹5.80 lakh*',
+    engine: '500 cc',
+    power: '47 HP',
+    topSpeed: '170 km/h',
+    mileage: '27 km/l',
+    tag: 'STREET MACHINE',
+    image: 'https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=1100&q=85'
+  },
+  {
+    name: 'Explorer ADV 900',
+    category: 'ADVENTURE',
+    price: '₹13.50 lakh*',
+    engine: '895 cc',
+    power: '105 HP',
+    topSpeed: '220 km/h',
+    mileage: '19 km/l',
+    tag: 'BEYOND ROADS',
+    image: 'https://images.unsplash.com/photo-1628757565369-30b9c228e263?auto=format&fit=crop&w=1100&q=85'
   }
+ 
 ];
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -59,7 +112,7 @@ app.innerHTML = `
       </div>
       <div class="hero-carousel-controls" aria-label="Motorcycle image controls">
         <button class="carousel-arrow" id="bike-prev" type="button" aria-label="Previous motorcycle">&#8592;</button>
-        <span class="carousel-count" id="hero-count">01 <i>/ 03</i></span>
+        <span class="carousel-count" id="hero-count">01 <i>/ 06</i></span>
         <button class="carousel-arrow" id="bike-next" type="button" aria-label="Next motorcycle">&#8594;</button>
       </div>
       <div class="hero-content">
@@ -68,7 +121,7 @@ app.innerHTML = `
         <p class="hero-copy">Not made to follow the road. Made to own it.<br />Find the machine that moves you.</p>
         <a class="primary-button" href="#bikes">Discover the range <span>↗</span></a>
       </div>
-      <div class="hero-bottom"><span id="hero-bottom-count">01 / 03</span><span>ENGINEERED FOR THE UNEXPECTED</span><span>SCROLL TO EXPLORE ↓</span></div>
+      <div class="hero-bottom"><span id="hero-bottom-count">01 / 06</span><span>ENGINEERED FOR THE UNEXPECTED</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
 
     <section class="intro section-wrap" id="story">
@@ -109,32 +162,108 @@ app.innerHTML = `
 `;
 
 let activeBikeIndex = 0;
+
 const heroImage = document.querySelector<HTMLImageElement>('#hero-bike-image')!;
+const heroSection = document.querySelector<HTMLElement>('.hero')!;
+
 const updateHeroBike = (nextIndex: number): void => {
   activeBikeIndex = (nextIndex + motorcycles.length) % motorcycles.length;
+  // Hide hero heading when switching motorcycles
+document.querySelector('.hero-content')?.classList.add('carousel-hidden');
+
   const bike = motorcycles[activeBikeIndex];
+
   heroImage.classList.add('changing');
+
   window.setTimeout(() => {
     heroImage.src = bike.image;
     heroImage.alt = `${bike.name} motorcycle`;
+
     document.querySelector('#hero-bike-name')!.textContent = bike.name;
     document.querySelector('#hero-speed')!.textContent = bike.topSpeed;
     document.querySelector('#hero-power')!.textContent = bike.power;
     document.querySelector('#hero-mileage')!.textContent = bike.mileage;
     document.querySelector('#hero-engine')!.textContent = bike.engine;
-    document.querySelector('#hero-count')!.innerHTML = `${String(activeBikeIndex + 1).padStart(2, '0')} <i>/ 03</i>`;
-    document.querySelector('#hero-bottom-count')!.textContent = `${String(activeBikeIndex + 1).padStart(2, '0')} / 03`;
+
+    const count = String(activeBikeIndex + 1).padStart(2, '0');
+    const total = String(motorcycles.length).padStart(2, '0');
+
+    document.querySelector('#hero-count')!.innerHTML =
+      `${count} <i>/ ${total}</i>`;
+
+    document.querySelector('#hero-bottom-count')!.textContent =
+      `${count} / ${total}`;
+
     heroImage.classList.remove('changing');
   }, 180);
 };
-document.querySelector('#bike-prev')!.addEventListener('click', () => updateHeroBike(activeBikeIndex - 1));
-document.querySelector('#bike-next')!.addEventListener('click', () => updateHeroBike(activeBikeIndex + 1));
+
+// Previous and next buttons
+document.querySelector('#bike-prev')!.addEventListener('click', () => {
+  updateHeroBike(activeBikeIndex - 1);
+});
+
+document.querySelector('#bike-next')!.addEventListener('click', () => {
+  updateHeroBike(activeBikeIndex + 1);
+});
+
+// Desktop: show specifications only while hovering over the bike image
+const supportsHover = window.matchMedia(
+  '(hover: hover) and (pointer: fine)'
+);
+
+heroImage.addEventListener('mouseenter', () => {
+  if (supportsHover.matches) {
+    heroImage.classList.add('show-specs');
+  }
+});
+
+heroImage.addEventListener('mouseleave', () => {
+  heroImage.classList.remove('show-specs');
+});
+
+// Mobile: tap the bike image to show or hide specifications
+heroImage.addEventListener('click', () => {
+  if (!supportsHover.matches) {
+    heroImage.classList.toggle('show-specs');
+  }
+});
+
+// Keyboard navigation
 document.addEventListener('keydown', (event: KeyboardEvent) => {
   const target = event.target as HTMLElement | null;
-  if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
-  if (event.key === 'ArrowLeft') updateHeroBike(activeBikeIndex - 1);
-  if (event.key === 'ArrowRight') updateHeroBike(activeBikeIndex + 1);
+
+  if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) {
+    return;
+  }
+
+  if (event.key === 'ArrowLeft') {
+    updateHeroBike(activeBikeIndex - 1);
+  }
+
+  if (event.key === 'ArrowRight') {
+    updateHeroBike(activeBikeIndex + 1);
+  }
 });
+
+// Mobile swipe navigation
+let touchStartX = 0;
+
+heroSection.addEventListener('touchstart', (event: TouchEvent) => {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+heroSection.addEventListener('touchend', (event: TouchEvent) => {
+  const touchEndX = event.changedTouches[0].screenX;
+  const difference = touchStartX - touchEndX;
+
+  if (Math.abs(difference) > 50) {
+    updateHeroBike(
+      difference > 0 ? activeBikeIndex + 1 : activeBikeIndex - 1
+    );
+  }
+}, { passive: true });
+
 
 const grid = document.querySelector<HTMLDivElement>('#bike-grid')!;
 function renderBikes(filter = 'ALL'): void {
@@ -176,3 +305,19 @@ document.querySelector<HTMLFormElement>('#contact-form')!.addEventListener('subm
   document.querySelector<HTMLParagraphElement>('#form-message')!.textContent = `Thanks, ${name}! This demo form is ready to be connected to an email or backend service.`;
   form.reset();
 });
+
+// Fade out hero text as the user scrolls down
+// Fade out hero text as the user scrolls down
+const heroContent = document.querySelector<HTMLElement>('.hero-content')!;
+
+window.addEventListener('scroll', () => {
+  const heroHeight = heroSection.offsetHeight;
+  const scrollProgress = Math.min(
+    Math.max(window.scrollY / (heroHeight * 0.65), 0),
+    1
+  );
+
+  heroContent.style.opacity = String(1 - scrollProgress);
+  heroContent.style.transform =
+    `translateY(${-50 * scrollProgress}px)`;
+}, { passive: true });
