@@ -1,3 +1,5 @@
+
+import emailjs from '@emailjs/browser';
 import './style.css';
 
 type Motorcycle = {
@@ -296,15 +298,34 @@ nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =>
   nav.classList.remove('open');
   menuToggle.setAttribute('aria-expanded', 'false');
 }));
+const contactForm = document.querySelector<HTMLFormElement>('#contact-form')!;
+const formMessage = document.querySelector<HTMLParagraphElement>('#form-message')!;
 
-document.querySelector<HTMLFormElement>('#contact-form')!.addEventListener('submit', (event) => {
+contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const form = event.currentTarget as HTMLFormElement;
-  const data = new FormData(form);
-  const name = String(data.get('name') ?? '').trim();
-  document.querySelector<HTMLParagraphElement>('#form-message')!.textContent = `Thanks, ${name}! This demo form is ready to be connected to an email or backend service.`;
-  form.reset();
+
+  formMessage.textContent = 'Sending your enquiry...';
+
+  try {
+    await emailjs.sendForm(
+      'service_vhm08jf',
+       'template_8pe0an9',
+      contactForm,
+      {
+        publicKey: 'tZCV0Bq_6gj3QFxQq',
+      }
+    );
+
+    formMessage.textContent = 'Thank you! Your enquiry has been sent successfully.';
+    contactForm.reset();
+
+  } catch (error) {
+    console.error('EmailJS status:', (error as any).status);
+console.error('EmailJS details:', (error as any).text);
+    formMessage.textContent = 'Unable to send your enquiry. Please try again.';
+  }
 });
+
 
 // Fade out hero text as the user scrolls down
 // Fade out hero text as the user scrolls down
